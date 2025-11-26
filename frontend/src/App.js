@@ -111,19 +111,63 @@ const Home = () => {
   const [jobDescription, setJobDescription] = useState("");
   const [analysis, setAnalysis] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [uploadedFile, setUploadedFile] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const handleFileUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      if (!file.name.toLowerCase().endsWith('.pdf') && !file.name.toLowerCase().endsWith('.txt')) {
+        toast.error("Please upload a PDF or TXT file");
+        return;
+      }
+      setUploadedFile(file);
+      setResumeText(""); // Clear text input when file is uploaded
+      toast.success(`File "${file.name}" selected`);
+    }
+  };
+
+  const removeFile = () => {
+    setUploadedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
   const analyzeResume = async () => {
-    if (!resumeText.trim() || !jobDescription.trim()) {
-      toast.error("Please enter both resume and job description");
+    if (!resumeText.trim() && !uploadedFile) {
+      toast.error("Please enter resume text or upload a file");
+      return;
+    }
+    if (!jobDescription.trim()) {
+      toast.error("Please enter job description");
       return;
     }
 
     setIsLoading(true);
     try {
-      const response = await axios.post(`${API}/analyze`, {
-        resume_text: resumeText,
-        job_description: jobDescription
-      });
+      let response;
+      
+      if (uploadedFile) {
+        // Use FormData for file upload
+        const formData = new FormData();
+        formData.append("resume_file", uploadedFile);
+        formData.append("job_description", jobDescription);
+        formData.append("resume_text", "");
+        
+        response = await axios.post(`${API}/analyze-with-file`, formData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+      } else {
+        // Use JSON for text input
+        response = await axios.post(`${API}/analyze`, {
+          resume_text: resumeText,
+          job_description: jobDescription
+        });
+      }
+      
       setAnalysis(response.data);
       toast.success("Analysis complete!");
     } catch (error) {
@@ -138,6 +182,10 @@ const Home = () => {
     setResumeText("");
     setJobDescription("");
     setAnalysis(null);
+    setUploadedFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   return (
