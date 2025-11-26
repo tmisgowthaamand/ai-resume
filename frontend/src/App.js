@@ -337,9 +337,6 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
       <AnimatedBackground />
-      
-      {/* Spline 3D Background - Only show on landing */}
-      {!analysis && <SplineBackground />}
 
       {/* Header */}
       <motion.header 
