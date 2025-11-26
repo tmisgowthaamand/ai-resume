@@ -233,17 +233,78 @@ const Home = () => {
                     <FileText className="w-5 h-5 text-teal-600" />
                     Your Resume
                   </CardTitle>
-                  <CardDescription>Paste your resume content below</CardDescription>
+                  <CardDescription>Paste your resume content or upload a PDF/TXT file</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Textarea
-                    data-testid="resume-input"
-                    placeholder="Paste your resume text here...\n\nInclude your skills, experience, education, and achievements."
-                    value={resumeText}
-                    onChange={(e) => setResumeText(e.target.value)}
-                    className="min-h-[300px] resize-none border-slate-200 focus:border-teal-500 focus:ring-teal-500"
-                  />
-                  <p className="text-xs text-slate-400 mt-2">{resumeText.length} characters</p>
+                  {/* File Upload Section */}
+                  <div className="mb-4">
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileUpload}
+                      accept=".pdf,.txt"
+                      className="hidden"
+                      data-testid="file-input"
+                    />
+                    
+                    {uploadedFile ? (
+                      <div className="flex items-center justify-between p-4 bg-teal-50 border border-teal-200 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-lg bg-teal-100 flex items-center justify-center">
+                            <FileUp className="w-5 h-5 text-teal-600" />
+                          </div>
+                          <div>
+                            <p className="font-medium text-slate-900">{uploadedFile.name}</p>
+                            <p className="text-xs text-slate-500">
+                              {(uploadedFile.size / 1024).toFixed(1)} KB
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={removeFile}
+                          className="text-slate-500 hover:text-red-500"
+                          data-testid="remove-file-btn"
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <div
+                        onClick={() => fileInputRef.current?.click()}
+                        className="border-2 border-dashed border-slate-200 rounded-lg p-6 text-center cursor-pointer hover:border-teal-400 hover:bg-teal-50/50 transition-colors"
+                        data-testid="upload-zone"
+                      >
+                        <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+                        <p className="text-sm font-medium text-slate-600">Click to upload resume</p>
+                        <p className="text-xs text-slate-400 mt-1">PDF or TXT (max 5MB)</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Divider */}
+                  {!uploadedFile && (
+                    <div className="flex items-center gap-4 my-4">
+                      <Separator className="flex-1" />
+                      <span className="text-xs text-slate-400 font-medium">OR PASTE TEXT</span>
+                      <Separator className="flex-1" />
+                    </div>
+                  )}
+
+                  {/* Text Input */}
+                  {!uploadedFile && (
+                    <>
+                      <Textarea
+                        data-testid="resume-input"
+                        placeholder="Paste your resume text here...\n\nInclude your skills, experience, education, and achievements."
+                        value={resumeText}
+                        onChange={(e) => setResumeText(e.target.value)}
+                        className="min-h-[200px] resize-none border-slate-200 focus:border-teal-500 focus:ring-teal-500"
+                      />
+                      <p className="text-xs text-slate-400 mt-2">{resumeText.length} characters</p>
+                    </>
+                  )}
                 </CardContent>
               </Card>
 
