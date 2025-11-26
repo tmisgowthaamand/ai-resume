@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { FileText, Target, CheckCircle2, XCircle, Lightbulb, TrendingUp, Loader2, Sparkles, BarChart3, AlertTriangle } from "lucide-react";
+import { FileText, Target, CheckCircle2, XCircle, Lightbulb, TrendingUp, Loader2, Sparkles, BarChart3, AlertTriangle, Upload, X, FileUp } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
