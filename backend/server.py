@@ -223,6 +223,60 @@ async def analyze_resume(request: ResumeAnalysisRequest):
         logging.error(f"Analysis error: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Analysis failed: {str(e)}")
 
+@api_router.post("/analyze-with-file", response_model=ResumeAnalysisResponse)
+async def analyze_resume_with_file(
+    resume_file: UploadFile = File(None),
+    resume_text: str = Form(""),
+    job_description: str = Form(...)
+):
+    # Get resume text from file or direct input
+    final_resume_text = resume_text
+    
+    if resume_file and resume_file.filename:
+        # Read file content
+        content = await resume_file.read()
+        
+        if resume_file.filename.lower().endswith('.pdf'):
+            final_resume_text = extract_text_from_pdf(content)
+        elif resume_file.filename.lower().endswith('.txt'):
+            final_resume_text = content.decode('utf-8')
+        else:
+            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload PDF or TXT file.")
+    
+    if not final_resume_text.strip():
+        raise HTTPException(status_code=400, detail="Resume text is required (either paste text or upload a file)")
+    if not job_description.strip():
+        raise HTTPException(status_code=400, detail="Job description is required")
+    
+    try:
+        # Analyze with LLM
+        analysis = await analyze_resume_with_llm(final_resume_text, job_description)
+        
+        # Create response object
+        response = ResumeAnalysisResponse(
+            match_score=analysis.get("match_score", 0),
+            keyword_analysis=KeywordAnalysis(**analysis.get("keyword_analysis", {})),
+            ats_analysis=ATSAnalysis(**analysis.get("ats_analysis", {})),
+            strength_weakness=StrengthWeakness(**analysis.get("strength_weakness", {})),
+            recommendations=[Recommendation(**rec) for rec in analysis.get("recommendations", [])],
+            summary=analysis.get("summary", "")
+        )
+        
+        # Save to database
+        doc = response.model_dump()
+        doc['timestamp'] = doc['timestamp'].isoformat()
+        doc['resume_text'] = final_resume_text[:500]
+        doc['job_description'] = job_description[:500]
+        await db.analyses.insert_one(doc)
+        
+        return response
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Analysis error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {str(e)}")
+
 @api_router.get("/analyses", response_model=List[AnalysisRecord])
 async def get_analyses():
     analyses = await db.analyses.find(
