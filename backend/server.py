@@ -83,6 +83,19 @@ class AnalysisRecord(BaseModel):
     summary: str
     timestamp: str
 
+# Helper function to extract text from PDF
+def extract_text_from_pdf(pdf_content: bytes) -> str:
+    try:
+        pdf_file = io.BytesIO(pdf_content)
+        reader = PdfReader(pdf_file)
+        text = ""
+        for page in reader.pages:
+            text += page.extract_text() or ""
+        return text.strip()
+    except Exception as e:
+        logging.error(f"PDF extraction error: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"Failed to extract text from PDF: {str(e)}")
+
 # Helper function to analyze resume with LLM
 async def analyze_resume_with_llm(resume_text: str, job_description: str) -> Dict[str, Any]:
     chat = LlmChat(
