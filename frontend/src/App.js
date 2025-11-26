@@ -91,34 +91,6 @@ const AnimatedBackground = () => (
   </div>
 );
 
-// 3D Spline Background Component
-const SplineBackground = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  
-  return (
-    <div className="absolute inset-0 -z-5 overflow-hidden">
-      <Suspense fallback={
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-16 h-16 border-4 border-teal-500/30 border-t-teal-500 rounded-full animate-spin" />
-        </div>
-      }>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: isLoaded ? 0.7 : 0 }}
-          transition={{ duration: 1.5 }}
-          className="absolute inset-0"
-        >
-          <Spline
-            scene="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"
-            onLoad={() => setIsLoaded(true)}
-            style={{ width: '100%', height: '100%' }}
-          />
-        </motion.div>
-      </Suspense>
-    </div>
-  );
-};
-
 // Animated Score Circle with glow effect
 const ScoreCircle = ({ score, label, size = "large" }) => {
   const getScoreColor = (score) => {
