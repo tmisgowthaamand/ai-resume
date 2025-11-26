@@ -1,4 +1,4 @@
-import React, { useState, useRef, Suspense, lazy } from "react";
+import React, { useState, useRef } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import axios from "axios";
@@ -13,9 +13,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { FileText, Target, CheckCircle2, XCircle, Lightbulb, TrendingUp, Loader2, Sparkles, BarChart3, AlertTriangle, Upload, X, FileUp, Zap, Star, Award, ArrowRight } from "lucide-react";
-
-// Lazy load Spline for better performance
-const Spline = lazy(() => import('@splinetool/react-spline'));
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
