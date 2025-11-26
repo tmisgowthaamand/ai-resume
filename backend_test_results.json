@@ -3,68 +3,68 @@
     "total_tests": 10,
     "passed_tests": 10,
     "success_rate": "100.0%",
-    "timestamp": "2025-11-26T06:22:21.268078"
+    "timestamp": "2025-11-26T07:59:51.311619"
   },
   "test_results": [
     {
       "test": "Root Endpoint",
       "status": "PASS",
       "details": "Status: 200, Message: Resume Analyzer API",
-      "timestamp": "2025-11-26T06:22:13.641643"
+      "timestamp": "2025-11-26T07:59:40.323887"
     },
     {
       "test": "Validation - Empty request",
       "status": "PASS",
       "details": "Expected 422, got 422",
-      "timestamp": "2025-11-26T06:22:13.681727"
+      "timestamp": "2025-11-26T07:59:40.415951"
     },
     {
       "test": "Validation - Missing job description",
       "status": "PASS",
       "details": "Expected 422, got 422",
-      "timestamp": "2025-11-26T06:22:13.715243"
+      "timestamp": "2025-11-26T07:59:40.534094"
     },
     {
       "test": "Validation - Missing resume text",
       "status": "PASS",
       "details": "Expected 422, got 422",
-      "timestamp": "2025-11-26T06:22:13.750681"
+      "timestamp": "2025-11-26T07:59:40.778358"
     },
     {
       "test": "Validation - Empty fields",
       "status": "PASS",
       "details": "Expected 400, got 400",
-      "timestamp": "2025-11-26T06:22:13.789219"
+      "timestamp": "2025-11-26T07:59:40.905350"
     },
     {
       "test": "Resume Analysis",
       "status": "PASS",
-      "details": "Match Score: 90%, ATS Score: 85%",
-      "timestamp": "2025-11-26T06:22:21.080999"
+      "details": "Match Score: 95%, ATS Score: 90%",
+      "timestamp": "2025-11-26T07:59:50.679810"
     },
     {
       "test": "Get Analyses List",
       "status": "PASS",
       "details": "Retrieved 1 analyses",
-      "timestamp": "2025-11-26T06:22:21.143839"
+      "timestamp": "2025-11-26T07:59:50.843923"
     },
     {
       "test": "Get Specific Analysis",
       "status": "PASS",
-      "details": "Retrieved analysis with ID: ae270ccc-9e6d-4335-a704-1da3516e82a6",
-      "timestamp": "2025-11-26T06:22:21.186925"
+      "details": "Retrieved analysis with ID: ab1c2854-880b-405e-8e4f-8e2be8ba4909",
+      "timestamp": "2025-11-26T07:59:50.992967"
     },
     {
       "test": "Create Status Check",
       "status": "PASS",
       "details": "Status: 200",
-      "timestamp": "2025-11-26T06:22:21.232563"
+      "timestamp": "2025-11-26T07:59:51.176077"
     },
     {
       "test": "Get Status Checks",
       "status": "PASS",
       "details": "Retrieved 1 status checks",
-      "timestamp": "2025-11-26T06:22:21.267260"
+      "timestamp": "2025-11-26T07:59:51.304948"
     }
   ]
 }
