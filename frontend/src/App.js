@@ -333,7 +333,7 @@ const Home = () => {
               <Button
                 data-testid="analyze-btn"
                 onClick={analyzeResume}
-                disabled={isLoading || !resumeText.trim() || !jobDescription.trim()}
+                disabled={isLoading || (!resumeText.trim() && !uploadedFile) || !jobDescription.trim()}
                 className="bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-teal-500/25"
               >
                 {isLoading ? (
